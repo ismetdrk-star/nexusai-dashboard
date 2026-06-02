@@ -1,0 +1,514 @@
+@import "tailwindcss";
+
+:root {
+  --background: #030712;
+  --foreground: #f4f4f5;
+  --accent-cyan: #22d3ee;
+  --accent-violet: #a78bfa;
+  --accent-fuchsia: #e879f9;
+  --glass-bg: rgba(255, 255, 255, 0.04);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glow-cyan: rgba(34, 211, 238, 0.35);
+  --glow-violet: rgba(167, 139, 250, 0.35);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Glass panels */
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+}
+
+.glass-strong {
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(28px);
+  -webkit-backdrop-filter: blur(28px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* Gradient text */
+.text-gradient {
+  background: linear-gradient(
+    135deg,
+    var(--accent-cyan) 0%,
+    var(--accent-violet) 50%,
+    var(--accent-fuchsia) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Glow orbs */
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+  animation: orb-float 12s ease-in-out infinite;
+}
+
+.orb-cyan {
+  background: var(--glow-cyan);
+}
+
+.orb-violet {
+  background: var(--glow-violet);
+  animation-delay: -4s;
+}
+
+/* Grid background */
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 20%, transparent 70%);
+}
+
+/* Animations */
+@keyframes orb-float {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    transform: translate(30px, -20px) scale(1.05);
+  }
+  66% {
+    transform: translate(-20px, 15px) scale(0.95);
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 200% center;
+  }
+  100% {
+    background-position: -200% center;
+  }
+}
+
+@keyframes pulse-glow {
+  0%,
+  100% {
+    opacity: 0.5;
+    box-shadow: 0 0 20px var(--glow-cyan);
+  }
+  50% {
+    opacity: 1;
+    box-shadow: 0 0 40px var(--glow-violet);
+  }
+}
+
+@keyframes scan-line {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(100vh);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-fade-in {
+  animation: fade-in 0.6s ease forwards;
+}
+
+.animate-delay-100 {
+  animation-delay: 100ms;
+}
+.animate-delay-200 {
+  animation-delay: 200ms;
+}
+.animate-delay-300 {
+  animation-delay: 300ms;
+}
+.animate-delay-400 {
+  animation-delay: 400ms;
+}
+.animate-delay-500 {
+  animation-delay: 500ms;
+}
+
+.opacity-0-start {
+  opacity: 0;
+}
+
+.btn-glow {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.3s ease;
+}
+
+.btn-glow::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.15),
+    transparent
+  );
+  background-size: 200% 100%;
+  animation: shimmer 3s linear infinite;
+}
+
+.btn-glow:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 0 30px var(--glow-cyan), 0 0 60px var(--glow-violet);
+}
+
+.card-hover {
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card-hover:hover {
+  transform: translateY(-4px);
+  border-color: rgba(34, 211, 238, 0.25);
+  box-shadow: 0 20px 40px -20px rgba(34, 211, 238, 0.2);
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Dashboard */
+.dashboard-main {
+  position: relative;
+  background-image:
+    radial-gradient(ellipse 60% 40% at 100% 0%, rgba(34, 211, 238, 0.08), transparent),
+    radial-gradient(ellipse 50% 30% at 0% 100%, rgba(167, 139, 250, 0.08), transparent);
+}
+
+.dashboard-orb {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(100px);
+  pointer-events: none;
+  z-index: 0;
+  animation: orb-float 14s ease-in-out infinite;
+}
+
+/* Glow panels */
+.glow-panel {
+  position: relative;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.4s ease;
+}
+
+.glow-panel-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.glow-panel-cyan::before,
+.glow-panel-violet::before,
+.glow-panel-emerald::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    rgba(34, 211, 238, 0.35),
+    transparent 40%,
+    transparent 60%,
+    rgba(167, 139, 250, 0.25)
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0.6;
+}
+
+.glow-panel-cyan:hover {
+  box-shadow: 0 0 40px rgba(34, 211, 238, 0.12), 0 20px 50px -20px rgba(0, 0, 0, 0.5);
+}
+
+.glow-panel-violet::before {
+  background: linear-gradient(135deg, rgba(167, 139, 250, 0.4), transparent 50%, rgba(232, 121, 249, 0.2));
+}
+
+.glow-panel-emerald::before {
+  background: linear-gradient(135deg, rgba(52, 211, 153, 0.35), transparent 50%, rgba(34, 211, 238, 0.2));
+}
+
+/* SaaS stat cards */
+.saas-stat-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1rem;
+  padding: 1.25rem;
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
+}
+
+.saas-stat-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(34, 211, 238, 0.2);
+  box-shadow: 0 12px 40px -12px rgba(34, 211, 238, 0.15);
+}
+
+.saas-stat-visible {
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+}
+
+.sparkline-draw {
+  stroke-dasharray: 200;
+  stroke-dashoffset: 200;
+  animation: spark-draw 1.4s ease-out forwards;
+  animation-delay: 0.5s;
+}
+
+.sparkline-fill {
+  opacity: 0;
+  animation: fade-in 0.8s ease forwards;
+  animation-delay: 1s;
+}
+
+@keyframes spark-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* AI insight cards */
+.ai-insight-card {
+  position: relative;
+  overflow: hidden;
+  opacity: 0;
+  animation: fade-up 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.ai-insight-card:hover {
+  box-shadow: 0 0 30px rgba(34, 211, 238, 0.08);
+}
+
+.revenue-stat-item {
+  opacity: 0;
+  animation: fade-up 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.saas-live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #34d399;
+  box-shadow: 0 0 8px #34d399;
+  animation: pulse-live 2s ease-in-out infinite;
+}
+
+@keyframes pulse-live {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.6;
+    transform: scale(0.9);
+  }
+}
+
+.chart-enter {
+  opacity: 0;
+  animation: chart-fade-in 0.8s ease forwards;
+}
+
+@keyframes chart-fade-in {
+  to {
+    opacity: 1;
+  }
+}
+
+.dashboard-section {
+  animation: fade-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Etsy research — premium */
+.etsy-page {
+  --etsy-emerald: rgba(52, 211, 153, 0.4);
+  --etsy-cyan: rgba(34, 211, 238, 0.35);
+}
+
+.etsy-glow-stat {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(20px);
+}
+
+.etsy-glow-stat-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.etsy-glow-stat-shimmer {
+  background: linear-gradient(
+    105deg,
+    transparent 40%,
+    rgba(255, 255, 255, 0.06) 50%,
+    transparent 60%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 4s linear infinite;
+}
+
+.etsy-rec-card {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(16px);
+  opacity: 0;
+  animation: fade-up 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.etsy-rec-glow {
+  background: radial-gradient(circle, var(--etsy-cyan), transparent 70%);
+}
+
+.etsy-heatmap-cell {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.etsy-heatmap-cell:hover {
+  box-shadow:
+    0 0 20px rgba(34, 211, 238, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+.etsy-table-row:hover {
+  background: linear-gradient(
+    90deg,
+    rgba(34, 211, 238, 0.04),
+    rgba(167, 139, 250, 0.03),
+    transparent
+  );
+}
+
+.etsy-keyword-table {
+  position: relative;
+}
+
+.etsy-competitor-card {
+  opacity: 0;
+  animation: fade-up 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.etsy-cta-banner {
+  position: relative;
+  background: linear-gradient(
+    135deg,
+    rgba(52, 211, 153, 0.12) 0%,
+    rgba(34, 211, 238, 0.08) 40%,
+    rgba(167, 139, 250, 0.1) 100%
+  );
+  border: 1px solid rgba(52, 211, 153, 0.2);
+  box-shadow: 0 0 60px rgba(52, 211, 153, 0.08);
+}
+
+.etsy-cta-banner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 80% 50% at 100% 0%, rgba(34, 211, 238, 0.15), transparent);
+  pointer-events: none;
+}
+
+.glow-panel-emerald:hover {
+  box-shadow: 0 0 40px rgba(52, 211, 153, 0.12), 0 20px 50px -20px rgba(0, 0, 0, 0.5);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .orb,
+  .dashboard-orb,
+  .btn-glow::before,
+  .animate-fade-up,
+  .animate-fade-in,
+  .ai-insight-card,
+  .revenue-stat-item,
+  .sparkline-draw,
+  .sparkline-fill,
+  .saas-live-dot,
+  .etsy-rec-card,
+  .etsy-competitor-card,
+  .etsy-glow-stat-shimmer {
+    animation: none;
+  }
+  .etsy-glow-stat,
+  .etsy-rec-card,
+  .etsy-competitor-card {
+    opacity: 1;
+    transform: none;
+  }
+  .reveal,
+  .glow-panel,
+  .saas-stat-card {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
